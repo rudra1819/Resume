@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bharat Goswami — Resume</title>
+  <meta name="description" content="Bharat Goswami — Backend & DevOps Developer. Resume / portfolio with projects and contact links."/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#5165f6;
+      --accent-2:#00c2d8;
+      --glass:rgba(0,0,0,0.04);
+      --radius:12px;
+      --shadow: 0 8px 30px rgba(15,23,42,0.08);
+      color-scheme: light;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* reset */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#eef2ff,#f8fafc);-webkit-font-smoothing:antialiased;color:#0f1724}
+    a{color:inherit;text-decoration:none}
+
+    /* layout */
+    .page{max-width:1150px;margin:28px auto;padding:20px;display:grid;grid-template-columns:340px 1fr;gap:24px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;border:1px solid rgba(2,6,23,0.04)}
+
+    /* left column (profile) */
+    .profile{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+    .avatar {
+      width:180px;height:180px;border-radius:999px;overflow:hidden;border:6px solid white;box-shadow:0 6px 20px rgba(16,24,40,0.08)
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .fullname{font-size:20px;font-weight:700;margin-top:4px}
+    .role{font-size:13px;color:var(--muted);margin-bottom:6px}
+
+    .socials{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:linear-gradient(90deg,#fff,#fbfdff);border:1px solid rgba(2,6,23,0.04);font-weight:600;font-size:13px;color:var(--muted)}
+    .socials svg{width:16px;height:16px;opacity:0.9}
+
+    .meta{width:100%;margin-top:10px;text-align:left}
+    .meta .row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid rgba(2,6,23,0.03);margin-bottom:8px}
+    .meta .label{width:36px;height:36px;display:inline-grid;place-items:center;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;font-weight:700}
+    .meta .text{font-size:13px;color:#0b1220;line-height:1.2}
+
+    .skills{display:grid;gap:8px;margin-top:10px}
+    .skill-pill{display:inline-block;padding:8px 10px;border-radius:999px;background:linear-gradient(90deg,#eef2ff,#f2fdff);border:1px solid rgba(2,6,23,0.03);font-weight:600;margin:4px 4px 0 0;color:var(--muted);font-size:13px}
+
+    /* right column (content) */
+    .header-hero{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .about{flex:1;padding:16px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid rgba(2,6,23,0.03)}
+    .about h1{margin:0;font-size:20px}
+    .about p{margin:8px 0 0;color:var(--muted);line-height:1.6;font-size:14px}
+
+    .cta{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(2,6,23,0.06);color:var(--muted)}
+
+    /* project grid like GitHub pins */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px}
+    .repo{padding:14px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid rgba(2,6,23,0.03)}
+    .repo h4{margin:0 0 8px 0}
+    .repo p{margin:0;color:var(--muted);font-size:13px;line-height:1.4}
+    .repo .tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:#f3f6ff;border:1px solid rgba(2,6,23,0.03);color:var(--muted)}
+
+    .section-title{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:8px}
+    .section-title svg{width:18px;height:18px;opacity:0.85}
+
+    /* timeline / experience */
+    .timeline{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    .timeline-item{padding:12px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(2,6,23,0.03)}
+    .timeline-item strong{display:block}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* responsive */
+    @media (max-width:980px){
+      .page{grid-template-columns:1fr;padding:16px}
+      .header-hero{flex-direction:column}
+      .cta{align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- LEFT: PROFILE -->
+    <aside class="card profile" aria-labelledby="profile-name">
+      <div class="avatar" id="avatar">
+        <!-- replace src with your real photo file path or URL -->
+        <img src="https://avatars.githubusercontent.com/u/0?v=4" alt="Bharat Goswami avatar">
+      </div>
+
+      <div>
+        <div id="profile-name" class="fullname">Bharat Goswami</div>
+        <div class="role">Backend Developer • DevOps Engineer</div>
+      </div>
+
+      <nav class="socials" aria-label="social links">
+        <a href="https://github.com/rudra1819" target="_blank" rel="noopener">
+          <!-- GitHub icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3"></path><path d="M20 11c0 4-2.5 7-6 8"></path><path d="M14 3c0 2-1 4-4 4s-4-2-4-4"></path></svg>
+          GitHub
+        </a>
+        <a href="https://linkedin.com/in/bharat-goswami-a1544a242" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="4"></rect><path d="M7 11v6"></path><path d="M7 7v.01"></path><path d="M11 11v6"></path><path d="M11 8a2 2 0 0 1 4 0v9"></path></svg>
+          LinkedIn
+        </a>
+        <a href="https://x.com/RudraGo66826692" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="1.6"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53"></path><path d="M20 3c-3 2-6 3-9 3"></path></svg>
+          X
+        </a>
+        <a href="https://instagram.com/vibes_with_rudra_1819" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="3"></circle><path d="M17.5 6.5h.01"></path></svg>
+          Instagram
+        </a>
+      </nav>
+
+      <div class="meta" aria-label="contact info">
+        <div class="row">
+          <div class="label">✉</div>
+          <div class="text"><strong>Email</strong><br><a href="mailto:Goswamirudra825@gmail.com">Goswamirudra825@gmail.com</a></div>
+        </div>
+        <div class="row">
+          <div class="label">☎</div>
+          <div class="text"><strong>Phone</strong><br><a href="tel:+917880243673">+91 78802 43673</a></div>
+        </div>
+        <div class="row" style="align-items:flex-start">
+          <div class="label">📍</div>
+          <div class="text"><strong>Location</strong><br>12/A Choice Palace, Near Gopur Chauraha, Indore, M.P. 452012</div>
+        </div>
+      </div>
+
+      <div style="width:100%;margin-top:10px;text-align:left">
+        <div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="1.6"><path d="M12 2v6"></path><path d="M7 9h10"></path><path d="M5 21h14"></path></svg> Skills</div>
+        <div class="skills">
+          <div style="display:flex;flex-wrap:wrap">
+            <span class="skill-pill">Ruby</span>
+            <span class="skill-pill">Ruby on Rails</span>
+            <span class="skill-pill">PostgreSQL</span>
+            <span class="skill-pill">Redis</span>
+            <span class="skill-pill">ElasticSearch</span>
+            <span class="skill-pill">Docker</span>
+            <span class="skill-pill">Kubernetes</span>
+            <span class="skill-pill">CI/CD</span>
+            <span class="skill-pill">Sidekiq</span>
+            <span class="skill-pill">Puma</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <button class="btn btn-primary" id="downloadBtn">Download CV (PDF)</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT: MAIN -->
+    <main>
+      <section class="card">
+        <div class="header-hero">
+          <div class="about">
+            <h1>About — Backend & DevOps</h1>
+            <p>
+              Backend & DevOps Developer specializing in scalable system architecture, high-performance backend development, and cloud-native deployments. Skilled with Ruby on Rails, PostgreSQL, Redis, Docker, Kubernetes and CI/CD pipelines. I build reliable, testable and maintainable systems, automate deployments, and optimise performance for real-world usage.
+            </p>
+          </div>
+
+          <div class="cta">
+            <div style="font-size:13px;color:var(--muted);font-weight:600">Open to work</div>
+            <a class="btn btn-ghost" href="mailto:Goswamirudra825@gmail.com">Hire / Contact</a>
+          </div>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="1.6"><path d="M3 7h18"></path><path d="M21 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7"></path></svg> Projects & Repos</div>
+
+          <div class="projects-grid" id="repos">
+            <!-- repos injected by JS for easy update -->
+          </div>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="1.6"><path d="M12 6v6l4 2"></path><path d="M3 21h18"></path></svg> Experience</div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <strong>Trainee Software Engineer — ZenQua Technologies Pvt. Ltd.</strong>
+              <small> • Indore, M.P. — Dec 2024 — Apr 2025</small>
+              <div style="color:var(--muted);margin-top:6px;font-size:13px">Implemented auth flows, CRUD operations and collaborated on Agile sprints.</div>
+            </div>
+            <div class="timeline-item">
+              <strong>Associate Software Engineer — ZenQua Technologies Pvt. Ltd.</strong>
+              <small> • Indore, M.P. — 7 July 2025 — Present</small>
+              <div style="color:var(--muted);margin-top:6px;font-size:13px">Working on backend systems using Ruby on Rails, database optimizations, CI/CD and containerised deployments.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1220" stroke-width="1.6"><path d="M4 7h16M4 12h10M4 17h16"/></svg> Education & Certifications</div>
+          <div style="display:grid;gap:10px">
+            <div class="timeline-item"><strong>B.Tech — Computer Science & Engineering</strong> <small> • Chameli Devi Group Of Institutions (2022–2026)</small><div style="color:var(--muted);margin-top:6px;font-size:13px">Indore, M.P. — CGPA: 7.0</div></div>
+            <div class="timeline-item"><strong>Career Essentials in Generative AI</strong><div style="color:var(--muted);margin-top:6px;font-size:13px">Microsoft & LinkedIn</div></div>
+          </div>
+        </div>
+
+        <footer>thank you</footer>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Projects list (edit or add more)
+    const repos = [
+      { name: 'studentmart', desc: 'Full-stack marketplace for students. Rails + Docker.', url: 'https://github.com/rudra1819/studentmart', tags: ['Ruby', 'Rails', 'Postgres'] },
+      { name: 'HR-mitra', desc: 'HR management tool with role-based access.', url: 'https://github.com/rudra1819/HR-mitra', tags: ['Rails','Auth'] },
+      { name: 'trading-dashboard', desc: 'Trading metrics & visualisation dashboard.', url: 'https://github.com/rudra1819/trading-dashboard', tags: ['Dashboard','JS'] },
+      { name: 'string_calculator_tdd', desc: 'TDD practice: string calculator kata.', url: 'https://github.com/rudra1819/string_calculator_tdd', tags: ['TDD','Ruby'] },
+      { name: 'gym-website', desc: 'Gym marketing website demo.', url: 'https://github.com/rudra1819/gym-website', tags: ['HTML','CSS'] },
+      { name: 'ror-technical-challenge', desc: 'Rails technical challenge solutions.', url: 'https://github.com/rudra1819/ror-technical-challenge', tags: ['Rails'] },
+      { name: 'lms-final', desc: 'Learning management system project.', url: 'https://github.com/rudra1819/lms-final', tags: ['Rails','LMS'] }
+    ];
+
+    const container = document.getElementById('repos');
+    repos.forEach(r=>{
+      const el = document.createElement('article');
+      el.className = 'repo';
+      el.innerHTML = `
+        <h4><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></h4>
+        <p>${r.desc}</p>
+        <div class="tags">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      `;
+      container.appendChild(el);
+    });
+
+    // Download CV placeholder (replace 'cv.pdf' with actual path when uploaded)
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const cvPath = 'cv.pdf'; // put your cv.pdf next to this html file or change path
+      // attempt to download; if not present, show a friendly message
+      fetch(cvPath, {method:'HEAD'}).then(res=>{
+        if(res.ok) window.location = cvPath;
+        else alert('CV file not found. Upload "cv.pdf" in same folder as this HTML, or update download path in the code.');
+      }).catch(()=>alert('CV file not found. Upload "cv.pdf" in same folder as this HTML, or update download path in the code.'));
+    });
+  </script>
+</body>
+</html>
